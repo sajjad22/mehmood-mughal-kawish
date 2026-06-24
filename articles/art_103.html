@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sd" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ادا ظفر - محمود مغل</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Lateef&family=Noto+Naskh+Arabic:wght@400;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../style.css?v=2.0">
+</head>
+<body class="theme-sepia">
+  <div class="container">
+    <nav class="nav-toolbar">
+      <a href="../index.html" class="btn-back">
+        <span>← فهرست ڏانهن واپس</span>
+      </a>
+      
+      <div class="theme-controls">
+        <button class="theme-btn" data-theme="theme-light" onclick="changeTheme('theme-light')">اڇو</button>
+        <button class="theme-btn" data-theme="theme-sepia" onclick="changeTheme('theme-sepia')">سيميا</button>
+        <button class="theme-btn" data-theme="theme-dark" onclick="changeTheme('theme-dark')">تاريڪ</button>
+      </div>
+    </nav>
+
+    <main class="reading-pane">
+      <header class="article-meta-header">
+        <h1 class="article-heading">ادا ظفر</h1>
+        <div class="meta-info-row">
+          <span>📅 آچر 19 جنوري 2007ع</span>
+          <span>⏱️ 1 منٽ پڙهڻ جو وقت</span>
+          <span>🔗 <a href="http://www.thekawish.com/Articles1/Mehmood Mughal/2007/2007/14%20Jan%2007.htm" class="meta-link" target="_blank" rel="noopener">ڪاوش اخبار تي اصل مضمون</a></span>
+        </div>
+      </header>
+
+      <article class="article-body">
+        
+      </article>
+
+      <footer class="article-footer">
+        <div class="bio-card">
+          <div class="bio-avatar">MM</div>
+          <div class="bio-details">
+            <h4>محمود مغل</h4>
+            <p>سنڌي ادب جو نامور ڪالم نگار ۽ ڪهاڻيڪار، جنهن جي تحريرن ۾ روزمره جي جيون جا رنگ ۽ سماجي سچايون نمايان هونديون آهن.</p>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+// Load Theme preference
+const savedTheme = localStorage.getItem('mm_theme_static') || 'theme-sepia';
+document.body.className = savedTheme;
+
+// Setup active button highlight if in DOM
+document.addEventListener('DOMContentLoaded', () => {
+  const activeBtn = document.querySelector(`.theme-btn[data-theme="${savedTheme}"]`);
+  if (activeBtn) activeBtn.classList.add('active');
+});
+
+function changeTheme(themeName) {
+  document.body.className = themeName;
+  localStorage.setItem('mm_theme_static', themeName);
+  
+  // Highlight active button
+  document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+  const activeBtn = document.querySelector(`.theme-btn[data-theme="${themeName}"]`);
+  if (activeBtn) activeBtn.classList.add('active');
+}
+</script>
+</body>
+</html>
